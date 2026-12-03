@@ -3,8 +3,9 @@ package main
 import "bytes"
 import "flag"
 import "fmt"
-import "io/ioutil"
+import "io"
 import "net/http"
+import "os"
 
 var (
 	argURL      = flag.String("u", "", "Invalid value are http(s)~")
@@ -35,7 +36,11 @@ func printResponseContent(res *http.Response, err error) {
 	}
 
 	defer res.Body.Close()
-	byteArray, _ := ioutil.ReadAll(res.Body)
+	byteArray, err := io.ReadAll(res.Body)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "failed to read response body:", err)
+		return
+	}
 	fmt.Println(string(byteArray))
 }
 
