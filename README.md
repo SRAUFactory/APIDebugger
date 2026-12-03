@@ -1,10 +1,11 @@
 # APIDebugger
+
 This tool uses to debug for API Request.
 
 ## Usage
 
 ```
-$go run main.go -u 'http://test.com' -m 'POST' -b params -p 'test1=value1&test2=value2&test3=value3' 
+$go run main.go -u 'http://test.com' -m 'POST' -b params -p 'test1=value1&test2=value2&test3=value3'
 ```
 
 ## Options
@@ -42,4 +43,3 @@ $go run main.go -u 'http://test.com' -m 'POST' -b params -p 'test1=value1&test2=
 // POST(has request body's file)
 $go run main.go -u 'http://test.com' -m 'POST' -b path -p ../json.txt
 ```
-
